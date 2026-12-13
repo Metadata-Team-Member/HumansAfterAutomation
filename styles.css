@@ -462,4 +462,4 @@ kbd{font-family:var(--sans);font-weight:800;font-size:.85em;border:2px solid var
 .ask-wrap{max-width:960px}
 
 @media (hover:none),(pointer:coarse){.kbd-hint{display:none}}
-@media (max-width:560px){.has-results .ask-hint,.has-results .ask-browse,.has-results .ask-wrap > .starters{display:none}}
+@media (max-width:560px){.ask-wrap.has-results .ask-hint,.ask-wrap.has-results .ask-browse,.ask-wrap.has-results > .starters{display:none}}

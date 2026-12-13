@@ -128,6 +128,17 @@
   });
   update();
 
+  /* ---------- Jump to a tier (shared by the check-in and the search answers) ---------- */
+  var goTier = function (n) {
+    if (showTier) { showTier(n, { updateHash: true }); }
+    var t = document.getElementById('tiers');
+    if (t) { t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+    var st = document.querySelector('.step[data-step="' + n + '"]');
+    if (st) { setTimeout(function () { st.focus({ preventScroll: true }); }, reduce ? 0 : 600); }
+  };
+  window.HAA = window.HAA || {};
+  window.HAA.goTier = goTier;
+
   /* ---------- Check-in ---------- */
   var ci = document.querySelector('[data-checkin]');
   if (ci) {
@@ -145,13 +156,7 @@
         refl.hidden = false;
       });
     });
-    go.addEventListener('click', function () {
-      if (showTier) { showTier(target, { updateHash: true }); }
-      var t = document.getElementById('tiers');
-      if (t) { t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
-      var st = document.querySelector('.step[data-step="' + target + '"]');
-      if (st) { setTimeout(function () { st.focus({ preventScroll: true }); }, reduce ? 0 : 600); }
-    });
+    go.addEventListener('click', function () { goTier(target); });
   }
 
   /* ---------- Week slider ---------- */

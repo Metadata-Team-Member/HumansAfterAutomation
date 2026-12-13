@@ -17,6 +17,14 @@ The site walks visitors through four **Tiers of Realisation**:
 
 It also has a "two stories" reframe toggle, a gentle this-week checklist, and a "Grounded in Research" section. Every link there was opened and checked before publishing. Please keep it that way: no invented quotes, stats or citations.
 
+## Ask anything (guided search)
+
+Just under the three-card strip there is a question box. Visitors can type in their own words or tap a starter question. Answers appear instantly as they type: the best match in full, with a few related questions they can open by click, tap or arrow keys (Esc clears, `/` focuses the box). "Browse all questions" lists everything.
+
+- Content lives in `knowledge.js` (plain data, 22 questions). Each answer has a short warm lead, up to three "voices" (thinker, work, year, a short paraphrase, optional verbatim quote and a source link), a "Try this" line and a related Tier.
+- **Truthfulness rule:** a quote only goes in if it was checked word-for-word against a public text; everything else is a clearly attributed paraphrase. Check every link loads before adding it.
+- Search logic is in `search.js`: tokenising, light stemming, synonyms, partial-word and typo matching, with weights for question, keywords and thinker names.
+
 ## Design principles
 
 - Calm, short, spacious. Australian English.

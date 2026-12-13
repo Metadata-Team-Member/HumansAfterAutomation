@@ -38,6 +38,7 @@ document.documentElement.setAttribute('data-theme',t);})();
     <div class="header-right">
     <nav aria-label="Main">
       <ul>
+        <li><a href="#ask">Ask</a></li>
         <li><a href="#tiers">Tiers</a></li>
         <li><a href="#week">Your week</a></li>
         <li><a href="#reframe">Reframe</a></li>
@@ -102,6 +103,32 @@ document.documentElement.setAttribute('data-theme',t);})();
       <li><span class="icon" aria-hidden="true">♡</span><p><strong>You are a social animal.</strong> Built to care, share and belong.</p></li>
       <li><span class="icon" aria-hidden="true">☼</span><p><strong>Time is the gift.</strong> Automation can hand it back to us.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="section ask" id="ask" aria-labelledby="ask-h">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Ask anything</p>
+      <h2 id="ask-h">What are you wondering?</h2>
+      <p class="lead">Ask in your own words. You'll get a short, warm answer drawn from thinkers who explored these same questions.</p>
+    </header>
+
+    <div class="ask-wrap">
+      <form class="askbox" role="search" autocomplete="off" data-ask-form>
+        <label for="ask-input" class="sr-only">Ask a question</label>
+        <svg class="ico askbox-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="ask-input" data-ask-input type="text" enterkeyhint="search" spellcheck="false" placeholder="e.g. Won't people get lazy?" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ask-results" aria-haspopup="listbox">
+        <button type="button" class="askbox-clear" data-ask-clear aria-label="Clear question and answer" title="Clear (Esc)" hidden>&times;</button>
+        <span class="askbox-divider" aria-hidden="true"></span>
+        <button type="submit" class="askbox-go">Ask</button>
+      </form>
+      <p class="ask-hint">Try a starter question below.<span class="kbd-hint"> Press <kbd>/</kbd> to search from anywhere.</span></p>
+      <ul class="starters" data-starters aria-label="Starter questions"></ul>
+      <p class="ask-browse"><button type="button" class="link-btn" data-browse>Browse all questions</button></p>
+      <p class="sr-only" role="status" aria-live="polite" data-ask-status></p>
+      <div class="ask-results" id="ask-results" data-ask-results></div>
+    </div>
   </div>
 </section>
 
@@ -414,6 +441,8 @@ document.documentElement.setAttribute('data-theme',t);})();
   </div>
 </footer>
 
+<script src="./knowledge.js" defer></script>
+<script src="./search.js" defer></script>
 <script src="./app.js" defer></script>
 </body>
 </html>

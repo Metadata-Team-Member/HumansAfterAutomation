@@ -9,9 +9,22 @@
 <meta property="og:title" content="Humans After Automation">
 <meta property="og:description" content="Automation isn't the end of human value. It's the beginning of getting our time back.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="./og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Humans After Automation. Automation isn't the end of human value. It's the beginning of getting our time back.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Humans After Automation">
+<meta name="twitter:description" content="Automation isn't the end of human value. It's the beginning of getting our time back.">
+<meta name="twitter:image" content="./og-card.png">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
-<script>document.documentElement.className += ' js';</script>
+<script>
+document.documentElement.className += ' js';
+(function(){var t=null;try{t=localStorage.getItem('haa-theme');}catch(e){}
+if(t!=='evening'&&t!=='daylight'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'evening':'daylight';}
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,17 +32,25 @@
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Humans After Automation, back to top">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#F2A93B"/><path d="M5 20a11 11 0 0 1 22 0z" fill="#2F3F7A"/></svg>
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#F2A93B"/><path d="M5 20a11 11 0 0 1 22 0z" style="fill:var(--mark)"/></svg>
       <span>Humans After Automation</span>
     </a>
+    <div class="header-right">
     <nav aria-label="Main">
       <ul>
         <li><a href="#tiers">Tiers</a></li>
+        <li><a href="#week">Your week</a></li>
         <li><a href="#reframe">Reframe</a></li>
         <li><a href="#steps">This week</a></li>
         <li><a href="#research">Research</a></li>
       </ul>
     </nav>
+    <button type="button" class="theme-toggle" data-theme-toggle>
+      <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span data-theme-label>Evening</span><span class="sr-only"> reading mode</span>
+    </button>
+    </div>
   </div>
 </header>
 
@@ -51,18 +72,18 @@
       <svg viewBox="0 0 400 320" role="presentation">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#C9D6F0"/>
-            <stop offset="0.6" stop-color="#F9E3BE"/>
-            <stop offset="1" stop-color="#FBF5E9"/>
+            <stop offset="0" style="stop-color:var(--art-1)"/>
+            <stop offset="0.6" style="stop-color:var(--art-2)"/>
+            <stop offset="1" style="stop-color:var(--art-3)"/>
           </linearGradient>
         </defs>
         <rect width="400" height="320" rx="36" fill="url(#sky)"/>
         <circle cx="200" cy="230" r="120" fill="none" stroke="#F2A93B" stroke-opacity=".25" stroke-width="2"/>
         <circle cx="200" cy="230" r="92" fill="none" stroke="#F2A93B" stroke-opacity=".4" stroke-width="2"/>
         <circle cx="200" cy="230" r="62" fill="#F2A93B"/>
-        <path d="M0 250 C70 225 130 245 200 238 C270 231 330 250 400 232 V320 H0z" fill="#2F3F7A"/>
-        <path d="M0 280 C80 262 150 285 230 274 C300 265 350 282 400 270 V320 H0z" fill="#25243A"/>
-        <g fill="#FBF5E9">
+        <path d="M0 250 C70 225 130 245 200 238 C270 231 330 250 400 232 V320 H0z" style="fill:var(--art-hill1)"/>
+        <path d="M0 280 C80 262 150 285 230 274 C300 265 350 282 400 270 V320 H0z" style="fill:var(--art-hill2)"/>
+        <g style="fill:var(--art-people)">
           <circle cx="110" cy="262" r="5"/><path d="M104 280c0-8 3-13 6-13s6 5 6 13z"/>
           <circle cx="140" cy="258" r="5"/><path d="M134 276c0-8 3-13 6-13s6 5 6 13z"/>
           <circle cx="262" cy="260" r="5"/><path d="M256 278c0-8 3-13 6-13s6 5 6 13z"/>
@@ -81,6 +102,26 @@
       <li><span class="icon" aria-hidden="true">♡</span><p><strong>You are a social animal.</strong> Built to care, share and belong.</p></li>
       <li><span class="icon" aria-hidden="true">☼</span><p><strong>Time is the gift.</strong> Automation can hand it back to us.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="section section-tint checkin" id="checkin" aria-labelledby="checkin-h">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">A gentle check-in</p>
+      <h2 id="checkin-h">Where are you right now?</h2>
+      <p class="lead">There's no wrong answer. Pick whichever feels closest.</p>
+    </header>
+    <div class="choices" role="group" aria-label="Where are you right now?" data-checkin>
+      <button type="button" class="choice" data-tier="2" aria-pressed="false" data-text="That worry makes sense, and it says nothing about your worth. Your value was never only your job title, so let's start by loosening that link."><span class="choice-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/></svg></span><span class="choice-label">Anxious about my job</span><span class="choice-mark" aria-hidden="true"></span></button>
+      <button type="button" class="choice" data-tier="1" aria-pressed="false" data-text="Being worn out from trading so many hours for money is a very human response. Let's begin by seeing that money is a tool we made, not a law of nature."><span class="choice-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="choice-label">Exhausted by the 40–60 hour grind</span><span class="choice-mark" aria-hidden="true"></span></button>
+      <button type="button" class="choice" data-tier="4" aria-pressed="false" data-text="Curiosity is a lovely place to stand. Let's look at what life could feel like when machines carry the repetitive load and people carry each other."><span class="choice-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="choice-label">Curious what comes next</span><span class="choice-mark" aria-hidden="true"></span></button>
+      <button type="button" class="choice" data-tier="3" aria-pressed="false" data-text="Wanting people around you is exactly what a social animal does. Let's look at small, ordinary ways to put your time into the people nearby."><span class="choice-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="choice-label">Looking for community</span><span class="choice-mark" aria-hidden="true"></span></button>
+    </div>
+    <div class="reflection" data-reflection hidden aria-live="polite">
+      <p class="reflection-text" data-reflection-text></p>
+      <button type="button" class="btn btn-primary" data-goto></button>
+    </div>
   </div>
 </section>
 
@@ -176,13 +217,63 @@
 
       <div class="tier-nav">
         <button type="button" class="btn btn-quiet" data-prev>← Previous tier</button>
+        <div class="copy-wrap">
+          <button type="button" class="copy-btn" data-copy><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy link to Tier 1</span></button>
+          <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
+        </div>
         <button type="button" class="btn btn-primary" data-next>Next tier →</button>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section section-tint" id="reframe" aria-labelledby="reframe-h">
+<section class="section section-tint section-week" id="week" aria-labelledby="week-h">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Your time</p>
+      <h2 id="week-h">Where your week actually goes</h2>
+      <p class="lead">A week has 168 hours. Slide to see what changes when automation hands some of them back.</p>
+    </header>
+
+    <div class="week" data-week>
+      <div class="week-control">
+        <label for="week-range" class="week-label">Hours automation hands back each week</label>
+        <div class="range-row">
+          <span class="range-end" aria-hidden="true">0h</span>
+          <input type="range" id="week-range" min="0" max="30" step="1" value="0" data-range aria-describedby="week-hint">
+          <span class="range-end" aria-hidden="true">30h</span>
+        </div>
+        <p class="range-value"><strong>+<output for="week-range" data-out>0</output> hours</strong> back for people and life</p>
+        <p class="week-hint" id="week-hint">Drag the handle, or choose a starting point:</p>
+        <div class="presets" role="group" aria-label="Quick presets">
+          <button type="button" class="preset" data-preset="0" aria-pressed="true">Today (0h)</button>
+          <button type="button" class="preset" data-preset="10" aria-pressed="false">Four-day week (+10h)</button>
+          <button type="button" class="preset" data-preset="20" aria-pressed="false">Half-week (+20h)</button>
+          <button type="button" class="preset" data-preset="30" aria-pressed="false">Keynes-style (+30h)</button>
+        </div>
+      </div>
+
+      <div class="weekbar" role="img" aria-label="A 168-hour week: sleep 56 hours, work and commute 48 hours, chores and admin 20 hours, time for people and life 44 hours." data-bar>
+        <div class="seg seg-sleep" data-seg="sleep"><span class="seg-pill"></span></div>
+        <div class="seg seg-work" data-seg="work"><span class="seg-pill"></span></div>
+        <div class="seg seg-chores" data-seg="chores"><span class="seg-pill"></span></div>
+        <div class="seg seg-people" data-seg="people"><span class="seg-pill"></span></div>
+      </div>
+
+      <ul class="legend">
+        <li data-leg="sleep"><span class="swatch seg-sleep" aria-hidden="true"></span><span class="leg-name">Sleep</span><span class="leg-num"><strong data-h></strong> <span data-p></span></span></li>
+        <li data-leg="work"><span class="swatch seg-work" aria-hidden="true"></span><span class="leg-name">Work &amp; commute</span><span class="leg-num"><strong data-h></strong> <span data-p></span></span></li>
+        <li data-leg="chores"><span class="swatch seg-chores" aria-hidden="true"></span><span class="leg-name">Chores &amp; admin</span><span class="leg-num"><strong data-h></strong> <span data-p></span></span></li>
+        <li data-leg="people"><span class="swatch seg-people" aria-hidden="true"></span><span class="leg-name">Time for people &amp; life</span><span class="leg-num"><strong data-h></strong> <span data-p></span></span></li>
+      </ul>
+
+      <p class="takeaway" data-takeaway aria-live="polite"></p>
+      <p class="fine">An illustrative week, based on a 40-hour job plus commute. Your own numbers will differ.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reframe" aria-labelledby="reframe-h">
   <div class="wrap">
     <header class="section-head">
       <p class="eyebrow">The reframe</p>
@@ -222,7 +313,7 @@
   </div>
 </section>
 
-<section class="section" id="steps" aria-labelledby="steps-h">
+<section class="section section-tint" id="steps" aria-labelledby="steps-h">
   <div class="wrap">
     <header class="section-head">
       <p class="eyebrow">Practical steps</p>
@@ -248,6 +339,34 @@
         <li><a href="https://communitygarden.org.au/" target="_blank" rel="noopener">Australian City Farms &amp; Community Gardens Network <span class="ext" aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
         <li><a href="https://www.volunteeringaustralia.org/" target="_blank" rel="noopener">Volunteering Australia <span class="ext" aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="doubts" aria-labelledby="doubts-h">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Honest questions</p>
+      <h2 id="doubts-h">Common doubts, answered gently</h2>
+      <p class="lead">Doubt is healthy. Here are the questions people ask most.</p>
+    </header>
+    <div class="faq">
+      <details>
+        <summary><span>What about rent, groceries and bills right now?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>They're real, and this site isn't asking you to quit anything. Think of two tracks: keep meeting today's needs, while slowly shifting how you see money and where a few spare hours go. Bigger changes to how we share abundance come through policy and community, not one person's leap.</p></div>
+      </details>
+      <details>
+        <summary><span>Won't people lose purpose or get lazy without jobs?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Look at how much unpaid caring, parenting, volunteering and making already holds communities together. Purpose may need some practice after decades of having a job hand it to us, and that's okay. Freed time gives people room to find it.</p></div>
+      </details>
+      <details>
+        <summary><span>What if only a few big companies benefit from automation?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>That is a real risk, which is why how we share the gains matters. Ideas such as a social dividend, basic income, shared ownership and stronger public services are all being debated. Your voice, your vote and your local groups help shape which way it goes.</p></div>
+      </details>
+      <details>
+        <summary><span>How does a whole society actually make that shift?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Slowly, and in layers: first in people's minds, then in neighbourhoods, then in policy. The weekend and the eight-hour day were once radical ideas too. Nobody has to do it alone, and it starts with ordinary connection.</p></div>
+      </details>
     </div>
   </div>
 </section>

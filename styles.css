@@ -206,3 +206,11 @@ cite{font-style:italic}
   .tier-nav .btn{width:100%}
   .progress-label{font-size:.88rem}
 }
+
+/* Polish */
+section[id]{scroll-margin-top:72px}
+.tog>span{font-size:1.3rem;line-height:1;margin-bottom:2px}
+.breath-list .icon{font-size:1.5rem}
+.nearby a .ext{white-space:nowrap}
+@media (max-width:560px){.hero-art{max-width:260px}.hero{padding-top:24px}}
+

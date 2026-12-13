@@ -304,6 +304,13 @@
     if (j && window.HAA && window.HAA.goTier) { window.HAA.goTier(Number(j.getAttribute('data-tier-jump'))); }
   });
 
+  // Escape anywhere inside the search section returns to the empty state.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') { return; }
+    var sec = document.getElementById('ask');
+    if (sec && sec.contains(document.activeElement) && (input.value || results.innerHTML)) { e.preventDefault(); reset(true); }
+  });
+
   // Press "/" anywhere to jump to the search box.
   document.addEventListener('keydown', function (e) {
     var tag = (document.activeElement && document.activeElement.tagName) || '';

@@ -463,3 +463,12 @@ kbd{font-family:var(--sans);font-weight:800;font-size:.85em;border:2px solid var
 
 @media (hover:none),(pointer:coarse){.kbd-hint{display:none}}
 @media (max-width:560px){.ask-wrap.has-results .ask-hint,.ask-wrap.has-results .ask-browse,.ask-wrap.has-results > .starters{display:none}}
+
+/* SVG artwork colours (moved out of inline style attributes so the CSP needs no 'unsafe-inline') */
+.mark-hill{fill:var(--mark)}
+.art-stop-1{stop-color:var(--art-1)}
+.art-stop-2{stop-color:var(--art-2)}
+.art-stop-3{stop-color:var(--art-3)}
+.art-hill1{fill:var(--art-hill1)}
+.art-hill2{fill:var(--art-hill2)}
+.art-people{fill:var(--art-people)}

@@ -1,0 +1,5 @@
+Contact: https://github.com/Metadata-Team-Member/HumansAfterAutomation/issues
+Expires: 2027-12-17T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://humans.proteastar.com/.well-known/security.txt
+Policy: https://github.com/Metadata-Team-Member/HumansAfterAutomation/blob/main/SECURITY.md

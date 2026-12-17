@@ -2,9 +2,9 @@
 
 A calm, optimistic guide for people moving from a money-first life to a people-first one, as automation gives us our time back.
 
-**Live site:** https://proteastar.com/
+**Live site:** https://humans.proteastar.com/
 
-The old preview address, https://metadata-team-member.github.io/HumansAfterAutomation/, redirects to https://proteastar.com/.
+The old preview address, https://metadata-team-member.github.io/HumansAfterAutomation/, redirects to https://humans.proteastar.com/.
 
 ## The idea
 
@@ -53,19 +53,18 @@ python3 -m http.server 8080
 # then open http://localhost:8080
 ```
 
-## Domain: live on proteastar.com
+## Domain: live on humans.proteastar.com
 
-The site is live at **https://proteastar.com/**, served by GitHub Pages from the `main` branch (root). `www.proteastar.com` redirects to `https://proteastar.com/`, and so does the old `github.io` address.
+The site is live at **https://humans.proteastar.com/**, served by GitHub Pages from the `main` branch (root). The old `github.io` address, https://metadata-team-member.github.io/HumansAfterAutomation/, redirects there.
 
-How it is set up:
+`proteastar.com` hosts each site on its own subdomain. Each GitHub repo can have its own subdomain through a `CNAME` to `metadata-team-member.github.io`, so the root domain and `www` stay free for other uses.
 
-- The `CNAME` file in the repo root contains `proteastar.com`, which is the GitHub Pages custom domain.
-- DNS for `proteastar.com` is managed in Cloudflare. These records are **DNS only** (proxy off, grey cloud):
-  - `proteastar.com`: four `A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
-  - `proteastar.com`: four `AAAA` records to `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`
-  - `www.proteastar.com`: a `CNAME` record to `metadata-team-member.github.io`
-- Keep the `CNAME` file and these DNS records as they are, or the custom domain will stop working. HTTPS is enforced in **Settings → Pages** once GitHub has issued the certificate.
-- The social preview tags (`og:url`, `og:image`, `twitter:image`) in `index.html` use the full `https://proteastar.com/` address.
+How this site is set up:
+
+- The `CNAME` file in the repo root contains `humans.proteastar.com`, which is the GitHub Pages custom domain.
+- DNS for `proteastar.com` is managed in Cloudflare. The only record for this site is a **DNS only** (proxy off, grey cloud) `CNAME` record: `humans.proteastar.com` points to `metadata-team-member.github.io`.
+- Keep the `CNAME` file and that DNS record as they are, or the custom domain will stop working. HTTPS is enforced in **Settings → Pages** once GitHub has issued the certificate.
+- The social preview tags (`og:url`, `og:image`, `twitter:image`) in `index.html` use the full `https://humans.proteastar.com/` address.
 
 The site's own paths are still relative (`./styles.css`, `./app.js`), so the files can also be served from any static host if the site ever moves.
 

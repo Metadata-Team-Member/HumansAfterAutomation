@@ -20,7 +20,7 @@ Security here is layered. No public web page can be made completely impossible t
 - [x] **HSTS** for 6 months, including subdomains, without preload.
 - [x] **Block AI bots**, **Bot Fight Mode**, managed `robots.txt` for AI crawlers where the plan offers it, security level **medium**, **Browser Integrity Check** on.
 - [x] Response-header Transform Rule adding `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera, microphone, geolocation, payment and usb off), `Cross-Origin-Opener-Policy: same-origin` and the Content-Security-Policy below.
-- [x] **DNSSEC** on.
+- [x] **DNSSEC** turned on in Cloudflare (17 Dec 2026; it showed *pending* straight afterwards, and the registrar is Cloudflare, which publishes the DS record itself).
 - [x] **CAA** records limiting certificate issuance to Let's Encrypt, Google Trust Services and DigiCert (the authorities GitHub Pages and Cloudflare use).
 - [x] Email spoofing protection when the domain sends no mail: SPF `v=spf1 -all` and DMARC `p=reject`.
 
@@ -31,9 +31,10 @@ default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; f
 ```
 
 ### GitHub
-- [x] `proteastar.com` verified as a GitHub Pages domain for the `Metadata-Team-Member` account, so no other GitHub account can claim `proteastar.com` or its subdomains for its own Pages site.
+- [ ] `proteastar.com` verified as a GitHub Pages domain for the `Metadata-Team-Member` account, so no other GitHub account can claim `proteastar.com` or its subdomains for its own Pages site.
 - [x] `main` protected against force-pushes and deletion.
 - [x] Secret scanning and push protection on.
+- [ ] Content-Security-Policy with zero console violations. The site's own code passes, but with Bot Fight Mode on, Cloudflare injects its JavaScript-detection script (inline, plus an iframe) and a Web Analytics beacon from `static.cloudflareinsights.com` into HTML responses. The strict CSP blocks both, which shows up as CSP errors in the browser console. The site still works. Turning off Bot Fight Mode also switched off the AI-bot blocking when tested, and the beacon was still injected while Web Analytics reported "off".
 - [ ] Two-factor authentication on the GitHub and Cloudflare accounts (check and turn on manually if it is off).
 
 ## Checklist for each new proteastar.com subdomain site

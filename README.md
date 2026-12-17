@@ -2,7 +2,9 @@
 
 A calm, optimistic guide for people moving from a money-first life to a people-first one, as automation gives us our time back.
 
-**Live preview:** https://metadata-team-member.github.io/HumansAfterAutomation/
+**Live site:** https://proteastar.com/
+
+The old preview address, https://metadata-team-member.github.io/HumansAfterAutomation/, redirects to https://proteastar.com/.
 
 ## The idea
 
@@ -51,23 +53,23 @@ python3 -m http.server 8080
 # then open http://localhost:8080
 ```
 
-## Move it to your own domain
+## Domain: live on proteastar.com
 
-Pick one option.
+The site is live at **https://proteastar.com/**, served by GitHub Pages from the `main` branch (root). `www.proteastar.com` redirects to `https://proteastar.com/`, and so does the old `github.io` address.
 
-### Option A: keep GitHub Pages, add a custom domain
+How it is set up:
 
-1. In this repo go to **Settings → Pages → Custom domain**, enter your domain (for example `www.example.com`) and save. GitHub adds a `CNAME` file to the repo. (You can also create a file named `CNAME` in the repo root containing only the domain.)
-2. At your DNS provider add records:
-   - **Subdomain such as `www`:** a `CNAME` record pointing `www` to `metadata-team-member.github.io`.
-   - **Apex/root domain such as `example.com`:** four `A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (and optionally four `AAAA` records: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`).
-3. Wait for DNS to update (minutes to hours), then tick **Enforce HTTPS** in Settings → Pages.
+- The `CNAME` file in the repo root contains `proteastar.com`, which is the GitHub Pages custom domain.
+- DNS for `proteastar.com` is managed in Cloudflare. These records are **DNS only** (proxy off, grey cloud):
+  - `proteastar.com`: four `A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
+  - `proteastar.com`: four `AAAA` records to `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`
+  - `www.proteastar.com`: a `CNAME` record to `metadata-team-member.github.io`
+- Keep the `CNAME` file and these DNS records as they are, or the custom domain will stop working. HTTPS is enforced in **Settings → Pages** once GitHub has issued the certificate.
+- The social preview tags (`og:url`, `og:image`, `twitter:image`) in `index.html` use the full `https://proteastar.com/` address.
 
-See GitHub's docs for the current records: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site
+The site's own paths are still relative (`./styles.css`, `./app.js`), so the files can also be served from any static host if the site ever moves.
 
-### Option B: any static host
-
-Upload the files in this folder (`index.html`, `styles.css`, `app.js`, `favicon.svg`) to the web root of Cloudflare Pages, Netlify, Vercel, S3 + CloudFront, or any web server, then point your domain at it using that host's instructions. No build command is needed; the output directory is the repo root.
+GitHub's docs for custom domains: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site
 
 ## Contributing
 

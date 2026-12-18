@@ -15,7 +15,7 @@ Security here is layered. No public web page can be made completely impossible t
 - [x] `.nojekyll` keeps GitHub Pages from processing the files.
 
 ### DNS and hosting (Cloudflare zone `proteastar.com`)
-- [x] Each site gets its own subdomain. This one uses a `CNAME` from `humans.proteastar.com` to `metadata-team-member.github.io`, proxied through Cloudflare once GitHub has issued the HTTPS certificate.
+- [x] Each site gets its own subdomain. This one uses a `CNAME` from `humans.proteastar.com` to the GitHub Pages host, proxied through Cloudflare once GitHub has issued the HTTPS certificate.
 - [x] SSL/TLS mode **Full (strict)**, **Always Use HTTPS**, minimum **TLS 1.2**, **TLS 1.3** on, **Automatic HTTPS Rewrites** on.
 - [x] **HSTS** for 6 months, including subdomains, without preload.
 - [x] **Block AI bots**, **Bot Fight Mode**, managed `robots.txt` for AI crawlers where the plan offers it, security level **medium**, **Browser Integrity Check** on.
@@ -31,7 +31,7 @@ default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; f
 ```
 
 ### GitHub
-- [ ] `proteastar.com` verified as a GitHub Pages domain for the `Metadata-Team-Member` account, so no other GitHub account can claim `proteastar.com` or its subdomains for its own Pages site.
+- [ ] `proteastar.com` verified as a GitHub Pages domain for the account that owns these sites, so no other GitHub account can claim `proteastar.com` or its subdomains for its own Pages site.
 - [x] `main` protected against force-pushes and deletion.
 - [x] Secret scanning and push protection on.
 - [ ] Content-Security-Policy with zero console violations. The site's own code passes, but with Bot Fight Mode on, Cloudflare injects its JavaScript-detection script (inline, plus an iframe) and a Web Analytics beacon from `static.cloudflareinsights.com` into HTML responses. The strict CSP blocks both, which shows up as CSP errors in the browser console. The site still works. Turning off Bot Fight Mode also switched off the AI-bot blocking when tested, and the beacon was still injected while Web Analytics reported "off".
@@ -49,9 +49,5 @@ For a new site, for example `othersite.proteastar.com` in its own GitHub repo:
 6. **CSP**: if the new site loads fonts, images, scripts or frames from other origins, adjust the Content-Security-Policy for that hostname only, and check the browser console for violations. Don't loosen it with `'unsafe-inline'` if moving the code into a file will do.
 7. **Crawlers**: add a `robots.txt` with the AI-crawler list above and the `noai, noimageai` meta tag.
 8. **GitHub**: protect the default branch against force-pushes and deletion, and keep secret scanning and push protection on.
-9. **Don't** remove the `_github-pages-challenge-metadata-team-member` TXT record, the CAA records, or the SPF/DMARC records.
+9. **Don't** remove the GitHub Pages domain-verification TXT record, the CAA records, or the SPF/DMARC records.
 10. **Check**: `curl -sI https://<subdomain>.proteastar.com/` should show the security headers and `server: cloudflare`.
-
-## Reporting a problem
-
-Please open an issue in this repository, or use GitHub's private vulnerability reporting if it is enabled for the repo.

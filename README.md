@@ -4,8 +4,6 @@ A calm, optimistic guide for people moving from a money-first life to a people-f
 
 **Live site:** https://humans.proteastar.com/
 
-The old preview address, https://metadata-team-member.github.io/HumansAfterAutomation/, redirects to https://humans.proteastar.com/.
-
 ## The idea
 
 Automation isn't the end of human value. It's the beginning of getting our time back.
@@ -44,7 +42,7 @@ favicon.svg  icon
 .nojekyll    tells GitHub Pages to serve files as-is
 ```
 
-There is no build step and no dependencies. Every path is **relative** (`./styles.css`, `./app.js`) and there is no hard-coded base path, so the same files work at `https://metadata-team-member.github.io/HumansAfterAutomation/`, at the root of your own domain, or on any static host.
+There is no build step and no dependencies. Every path is **relative** (`./styles.css`, `./app.js`) and there is no hard-coded base path, so the same files work at the root of your own domain or on any static host.
 
 ## Run locally
 
@@ -55,14 +53,14 @@ python3 -m http.server 8080
 
 ## Domain: live on humans.proteastar.com
 
-The site is live at **https://humans.proteastar.com/**, served by GitHub Pages from the `main` branch (root). The old `github.io` address, https://metadata-team-member.github.io/HumansAfterAutomation/, redirects there.
+The site is live at **https://humans.proteastar.com/**, served by GitHub Pages from the `main` branch (root).
 
-`proteastar.com` hosts each site on its own subdomain. Each GitHub repo can have its own subdomain through a `CNAME` to `metadata-team-member.github.io`, so the root domain and `www` stay free for other uses.
+`proteastar.com` hosts each site on its own subdomain. Each GitHub repo can have its own subdomain through a `CNAME` to the GitHub Pages host, so the root domain and `www` stay free for other uses.
 
 How this site is set up:
 
 - The `CNAME` file in the repo root contains `humans.proteastar.com`, which is the GitHub Pages custom domain.
-- DNS for `proteastar.com` is managed in Cloudflare. The only record for this site is a **DNS only** (proxy off, grey cloud) `CNAME` record: `humans.proteastar.com` points to `metadata-team-member.github.io`.
+- DNS for `proteastar.com` is managed in Cloudflare. The only record for this site is a **DNS only** (proxy off, grey cloud) `CNAME` record: `humans.proteastar.com` points to the GitHub Pages host.
 - Keep the `CNAME` file and that DNS record as they are, or the custom domain will stop working. HTTPS is enforced in **Settings → Pages** once GitHub has issued the certificate.
 - The social preview tags (`og:url`, `og:image`, `twitter:image`) in `index.html` use the full `https://humans.proteastar.com/` address.
 
